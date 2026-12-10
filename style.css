@@ -1,0 +1,246 @@
+:root {
+  /* Palette */
+  --lm-blue: #0a529a;
+  --lm-sky: #86b5d7;
+  --lm-orange: #dc931a;
+  --lm-red: #a2122a;
+
+  --lm-ink: #14243a;          /* Fließtext */
+  --lm-bg: #f7f9fc;           /* heller Folienhintergrund */
+  --lm-sky-light: #e8f1f8;    /* zarte Fläche aus #86b5d7 */
+
+  --lm-gradient: linear-gradient(#0a529a, #86b5d7, #dc931a, #a2122a);
+  --lm-gradient-h: linear-gradient(90deg, #0a529a, #86b5d7, #dc931a, #a2122a);
+
+  /* reveal.js-Variablen */
+  --r-background-color: var(--lm-bg);
+  --r-main-color: var(--lm-ink);
+  --r-heading-color: var(--lm-blue);
+  --r-link-color: var(--lm-blue);
+  --r-link-color-hover: var(--lm-red);
+  --r-selection-background-color: var(--lm-orange);
+
+  --r-main-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --r-heading-font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --r-main-font-size: 34px;
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 700;
+  --r-heading-letter-spacing: -0.01em;
+}
+
+/* ---------- Hintergrund + Farbleiste oben ---------- */
+
+.reveal-viewport {
+  background: var(--lm-bg);
+}
+
+.reveal-viewport::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--lm-gradient-h);
+  z-index: 10;
+}
+
+/* ---------- Überschriften ---------- */
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  text-transform: none;
+  line-height: 1.15;
+}
+
+.reveal h1 {
+  font-size: 2.6em;
+  color: var(--lm-blue);
+}
+
+.reveal h2 {
+  font-size: 1.6em;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.25em;
+  display: inline-block;
+  border-bottom: 5px solid transparent;
+  border-image: var(--lm-gradient-h) 1;
+}
+
+.reveal h3 {
+  font-size: 1.05em;
+  color: var(--lm-red);
+  margin: 0.6em 0 0.2em;
+}
+
+/* ---------- Text ---------- */
+
+.reveal p {
+  line-height: 1.45;
+}
+
+.reveal strong {
+  color: var(--lm-red);
+}
+
+.reveal ul {
+  text-align: left;
+  display: block;
+  margin-left: 1.2em;
+}
+
+.reveal ul li {
+  margin: 0.45em 0;
+}
+
+.reveal ul li::marker {
+  color: var(--lm-orange);
+}
+
+/* ---------- Spalten ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+  text-align: left;
+  align-items: center;
+}
+
+.columns > div {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 0.6em 1em;
+  box-shadow: 0 6px 20px rgba(10, 82, 154, 0.10);
+  border-left: 6px solid var(--lm-sky);
+}
+
+.columns > div:nth-child(2) {
+  border-left-color: var(--lm-orange);
+}
+
+.columns > div > :first-child {
+  margin-top: 0.2em;
+}
+
+/* Nur eine Box in .columns (z. B. "LeoMedia ersetzt nicht alles"):
+   volle Breite statt halber Breite, Text etwas kleiner */
+.columns > div:only-child {
+  grid-column: 1 / -1;
+  font-size: 0.85em;
+  padding: 0.8em 1.4em;
+  border-left-color: var(--lm-red);
+}
+
+.columns > div:only-child li {
+  margin: 0.6em 0;
+}
+
+/* ---------- Tabellen ---------- */
+
+.reveal table {
+  font-size: 0.7em;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(10, 82, 154, 0.10);
+  background: #ffffff;
+}
+
+.reveal table th {
+  background: var(--lm-blue);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  padding: 0.6em 1em;
+}
+
+.reveal table td {
+  border: none;
+  border-bottom: 1px solid var(--lm-sky-light);
+  padding: 0.55em 1em;
+}
+
+.reveal table tr:nth-child(even) td {
+  background: var(--lm-sky-light);
+}
+
+.reveal table td:first-child {
+  font-weight: 600;
+  color: var(--lm-blue);
+}
+
+/* ---------- Dunkle Folien (data-background-color / -gradient) ---------- */
+
+.reveal .slides section.has-dark-background,
+.reveal .slides section.has-dark-background h1,
+.reveal .slides section.has-dark-background h2,
+.reveal .slides section.has-dark-background h3,
+.reveal .slides section.has-dark-background strong {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.reveal .slides section.has-dark-background h2 {
+  border-image: none;
+  border-bottom-color: #ffffff;
+}
+
+/* ---------- Titelfolie: startet dunkel, blendet zu hell ---------- */
+/* In pitch.md: <!-- .slide: data-state="intro" -->              */
+/* reveal.js setzt die Klasse "intro" auf .reveal-viewport,      */
+/* solange diese Folie aktiv ist.                                */
+
+.reveal-viewport.intro {
+  animation: lm-intro-bg 2.5s ease-in-out 1s both;
+}
+
+.reveal-viewport.intro .reveal .slides section.present {
+  animation: lm-intro-text 2.5s ease-in-out 1s both;
+}
+
+@keyframes lm-intro-bg {
+  from { background-color: #10263a; }
+  to   { background-color: var(--lm-bg); }
+}
+
+@keyframes lm-intro-text {
+  from { color: #ffffff; }
+  to   { color: var(--lm-ink); }
+}
+
+/* ---------- Fortschrittsbalken & Steuerung ---------- */
+
+.reveal .progress {
+  height: 6px;
+  color: var(--lm-orange);
+}
+
+.reveal .controls {
+  color: var(--lm-blue);
+}
+
+/* ---------- Hilfsklassen ---------- */
+
+/* <!-- .element: class="highlight-box" --> */
+.highlight-box {
+  background: var(--lm-sky-light);
+  border-left: 6px solid var(--lm-orange);
+  border-radius: 8px;
+  padding: 0.5em 1em;
+  text-align: left;
+}
+
+/* <!-- .element: class="gradient-text" --> */
+.gradient-text,
+.reveal .slides section.has-dark-background .gradient-text {
+  display: inline-block;
+  background: var(--lm-gradient-h);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  /*filter: drop-shadow(0 2px 10px rgba(134, 181, 215, 0.35));*/
+}
