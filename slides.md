@@ -62,7 +62,7 @@ LeoMedia soll einen gemeinsamen schulweiten Anlaufpunkt bieten und den Austausch
 ### Einfacher und Vertrauter Austausch
 Eine niedrigere Hürde für kurze Fragen und Gespräche.
 
-### Gesammelte Nachrichten
+### Gesammelte Ankündigungen
 Nachrichten und Ankündigungen sind an einem Ort
 <!-- Schüler/innen schließen leichter und schneller Kontakt zu anderen Schülern der HTL. -->
 <!-- Neue Schüler finden Angebote und leichter Kontakt. -->
