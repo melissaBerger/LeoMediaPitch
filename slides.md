@@ -1,3 +1,6 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
 
 <!-- .slide: data-background-color="#10263a" -->
 <h1 class="gradient-text">LeoMedia</h1>
