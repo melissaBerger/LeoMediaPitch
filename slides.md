@@ -59,11 +59,12 @@ LeoMedia soll einen gemeinsamen schulweiten Anlaufpunkt bieten und den Austausch
 <div class="columns">
 <div>
 
-### Einfacherer Austausch
+### Einfacher und Vertrauter Austausch
 Eine niedrigere Hürde für kurze Fragen und Gespräche.
 
-### Schneller Anschluss
-Schüler/innen schließen leichter und schneller Kontakt zu anderen Schülern der HTL.
+### Gesammelte Nachrichten
+Nachrichten und Ankündigungen sind an einem Ort
+<!-- Schüler/innen schließen leichter und schneller Kontakt zu anderen Schülern der HTL. -->
 <!-- Neue Schüler finden Angebote und leichter Kontakt. -->
 
 </div>
